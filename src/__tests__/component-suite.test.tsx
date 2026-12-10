@@ -194,16 +194,24 @@ describe('componentTestSuite', () => {
       })
     })
 
-    test('awaits async beforeRender hook', async () => {
-      const beforeRender = vi.fn(async () => {
-        await new Promise((resolve) => setTimeout(resolve, 10))
+    test('waits for an async beforeRender hook before rendering', async () => {
+      const order: string[] = []
+      const renderFunction = vi.fn(() => {
+        order.push('render')
       })
 
-      await componentTestSuite(<TestComponent />, MOCK_SUITE_ARGS, {
-        beforeRender,
-      })
+      await componentTestSuite(
+        <TestComponent />,
+        { ...MOCK_SUITE_ARGS, renderFunction },
+        {
+          beforeRender: async () => {
+            await new Promise((resolve) => setTimeout(resolve, 10))
+            order.push('before')
+          },
+        }
+      )
 
-      expect(beforeRender).toHaveBeenCalledOnce()
+      await waitFor(() => expect(order).toEqual(['before', 'render']))
     })
 
     test('awaits async afterRender hook', async () => {
