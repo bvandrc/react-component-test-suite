@@ -70,7 +70,7 @@ export type TestCriteria = {
  *   tested).
  * - If `AddlArgs` has required keys, then at least one test must be provided.
  *   Otherwise, an empty list is allowed, in which case a simple render test
- *   will be ran.
+ *   will be run.
  *
  * @template AddlArgs Additional fields allowed in each test definition.
  */
@@ -98,7 +98,7 @@ type MaybeFirstArg<MaybeFirst, Rest extends unknown[]> =
  * Supports the following forms:
  * - [{@link OverallOptions}, {@link TestList}]
  * - [{@link TestList}]
- * - [] (no tests; a default render test will be ran (not an option if the suite
+ * - [] (no tests; a default render test will be run (not an option if the suite
  *      has required test args))
  *
  * Use {@link resolveTestSuiteArgs} to extract.
